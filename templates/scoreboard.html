@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+    <h2>Scoreboard</h2>
+    <table class="scoreboard">
+        <thead>
+        <tr>
+            <th>Rank</th>
+            <th>User</th>
+            <th>Score</th>
+            <th>Solves</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for user in ranking %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.score }}</td>
+                <td>{{ user.solves|length }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

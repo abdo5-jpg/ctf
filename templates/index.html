@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+    <h2>Local Legal Bug Bounty Training</h2>
+    <p>Practice only on your own authorized local targets. Each challenge has a flag.</p>
+</section>
+
+<section class="grid stats-grid">
+    <article class="card">
+        <h3>Total Bounties</h3>
+        <p class="big">{{ challenges|length }}</p>
+    </article>
+    <article class="card">
+        <h3>Total Points</h3>
+        <p class="big">{{ total_points }}</p>
+    </article>
+    <article class="card">
+        <h3>Your Solves</h3>
+        <p class="big">{{ solved_ids|length }}</p>
+    </article>
+</section>
+
+<section class="card">
+    <h3>Categories</h3>
+    <div class="category-row">
+        {% for category, count in category_counts %}
+            <span class="badge category-badge">{{ category }} ({{ count }})</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="grid">
+    {% for challenge in challenges %}
+    <article class="card">
+        <h3>{{ challenge.title }}</h3>
+        <p><strong>Category:</strong> {{ challenge.category }}</p>
+        <p><strong>Difficulty:</strong> {{ challenge.difficulty }}</p>
+        <p><strong>Points:</strong> {{ challenge.points }}</p>
+        {% if challenge.id in solved_ids %}
+            <p class="solved">Solved</p>
+        {% endif %}
+        <a href="{{ url_for('challenge_details', slug=challenge.slug) }}">Open Challenge</a>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

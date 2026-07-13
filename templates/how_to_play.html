@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>How To Play Your Bounties</h2>
+    <ol>
+        <li>Run main platform on <code>127.0.0.1:5000</code> and target lab on <code>127.0.0.1:5001</code>.</li>
+        <li>Create account, then login.</li>
+        <li>Open a challenge from the Challenges page.</li>
+        <li>Use your local lab target listed in the challenge details.</li>
+        <li>When you find the correct flag format <code>flag{...}</code>, submit it.</li>
+        <li>If correct, you get points and your scoreboard rank increases.</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h3>Validation Checklist</h3>
+    <ul>
+        <li>Challenge page loads and shows objective.</li>
+        <li>Wrong flag shows "Incorrect flag".</li>
+        <li>Correct flag adds points.</li>
+        <li>Second submission shows already solved.</li>
+        <li>Scoreboard updates rank and solve count.</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h3>Important Legal Rule</h3>
+    <p>Only test on local or explicitly authorized targets. Never test unauthorized systems.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card challenge-page">
+    <h2>{{ challenge.title }}</h2>
+    <p><strong>Category:</strong> {{ challenge.category }}</p>
+    <p><strong>Difficulty:</strong> {{ challenge.difficulty }}</p>
+    <p><strong>Points:</strong> {{ challenge.points }}</p>
+    <hr>
+    <p><strong>Description:</strong> {{ challenge.description }}</p>
+    <p><strong>Objective:</strong> {{ challenge.objective }}</p>
+    <p><strong>Local target:</strong> <code>{{ challenge.local_target }}</code></p>
+
+    {% if solved %}
+        <p class="solved">Already solved. Great work.</p>
+    {% else %}
+        <form method="post" action="{{ url_for('submit_flag', slug=challenge.slug) }}">
+            <label for="flag">Submit Flag</label>
+            <input id="flag" name="flag" type="text" placeholder="flag{...}" required>
+            <button type="submit">Submit</button>
+        </form>
+    {% endif %}
+</article>
+{% endblock %}
